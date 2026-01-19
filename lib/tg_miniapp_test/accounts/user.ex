@@ -30,6 +30,13 @@ defmodule TgMiniappTest.Accounts.User do
   actions do
     defaults [:read]
 
+    create :sign_in_with_telegram do
+      argument :init_data, :string, allow_nil?: false
+      upsert? true
+      upsert_identity :telegram_id
+      change TgMiniappTest.Accounts.Changes.VerifyTelegram
+    end
+
     read :get_by_subject do
       description "Get a user by the subject claim in a JWT"
       argument :subject, :string, allow_nil?: false
@@ -42,9 +49,27 @@ defmodule TgMiniappTest.Accounts.User do
     bypass AshAuthentication.Checks.AshAuthenticationInteraction do
       authorize_if always()
     end
+
+    policy action(:sign_in_with_telegram) do
+      authorize_if always()
+    end
   end
 
   attributes do
     uuid_primary_key :id
+
+    attribute :telegram_id, :string do
+      allow_nil? false
+      public? true
+    end
+
+    attribute :first_name, :string, public?: true
+    attribute :last_name, :string, public?: true
+    attribute :username, :string, public?: true
+    attribute :picture, :string, public?: true
+  end
+
+  identities do
+    identity :telegram_id, [:telegram_id]
   end
 end

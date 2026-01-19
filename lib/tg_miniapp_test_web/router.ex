@@ -13,6 +13,7 @@ defmodule TgMiniappTestWeb.Router do
     plug :protect_from_forgery
     plug :put_secure_browser_headers
     plug :load_from_session
+    plug TgMiniappTestWeb.Plugs.TelegramAuthPlug
   end
 
   pipeline :api do
@@ -35,6 +36,7 @@ defmodule TgMiniappTestWeb.Router do
       #
       # If an authenticated user must *not* be present:
       # on_mount {TgMiniappTestWeb.LiveUserAuth, :live_no_user}
+      live "/profile", ProfileLive
     end
   end
 

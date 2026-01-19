@@ -54,7 +54,8 @@ config :spark,
 config :tg_miniapp_test,
   ecto_repos: [TgMiniappTest.Repo],
   generators: [timestamp_type: :utc_datetime],
-  ash_domains: [TgMiniappTest.Accounts]
+  ash_domains: [TgMiniappTest.Accounts],
+  telegram_bot_token: System.get_env("TELEGRAM_BOT_TOKEN")
 
 # Configure the endpoint
 config :tg_miniapp_test, TgMiniappTestWeb.Endpoint,
